@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.neu.tourism.mapper.SubscriptionMapper">
+
+    <select id="findByAgencyId" resultType="com.neu.tourism.vo.SubscriptionVO" parameterType="Long">
+        SELECT
+            s.*,
+            u.userName,
+            r.routeName,
+            a.name agencyName
+        FROM
+            subscription s,
+            user u,
+            route r,
+            agency a
+        WHERE
+            s.agencyId=a.id
+          AND
+            s.routeId=r.id
+          AND
+            s.userId=u.userId
+          AND
+            s.agencyId = #{agencyId}
+    </select>
+    <select id="getUserSubscriptionList" resultType="com.neu.tourism.vo.SubscriptionVO">
+
+        SELECT
+            s.*,
+            u.userName,
+            r.routeName,
+            a.name agencyName
+        FROM
+            subscription s,
+            user u,
+            route r,
+            agency a
+        WHERE
+            s.agencyId=a.id
+          AND
+            s.routeId=r.id
+          AND
+            s.userId=u.userId
+          AND
+            s.userId = #{userId}
+    </select>
+    <select id="findByQuery" resultType="com.neu.tourism.vo.SubscriptionVO">
+        SELECT
+            s.*,
+            u.userName,
+            r.routeName,
+            a.name agencyName
+        FROM
+            subscription s,
+            user u,
+            route r,
+            agency a
+        WHERE
+            s.agencyId=a.id
+          AND
+            s.routeId=r.id
+          AND
+            s.userId=u.userId
+          AND
+            s.userId = #{userId}
+    </select>
+
+</mapper>

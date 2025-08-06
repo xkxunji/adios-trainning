@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.neu.tourism.mapper.AgencyMapper">
+
+
+    <select id="getAllAgencies" resultType="com.neu.tourism.vo.AgencyVO">
+        SELECT
+            a.id AS agencyId,
+            a.name AS agencyName,
+            u.userId AS userId,
+            u.userName AS userName
+        FROM
+            agency a
+
+                LEFT JOIN
+            user u ON u.agencyId = a.id
+    </select>
+    <select id="getAgenciesByName" resultType="com.neu.tourism.vo.AgencyVO">
+        SELECT
+            a.id AS agencyId,
+            a.name AS agencyName,
+            u.userId AS userId,
+            u.userName AS userName
+        FROM
+            agency a
+
+                LEFT JOIN
+            user u ON u.agencyId = a.id
+        WHERE
+             a.name LIKE CONCAT('%', #{name}, '%')
+    </select>
+    <select id="getAllAgenciesPage" resultType="com.neu.tourism.vo.AgencyVO">
+        SELECT
+            a.id AS agencyId,
+            a.name AS agencyName,
+            u.userId AS userId,
+            u.userName AS userName
+        FROM
+            agency a
+
+                LEFT JOIN
+            user u ON u.agencyId = a.id
+    </select>
+    <select id="getAgenciesByNamePage" resultType="com.neu.tourism.vo.AgencyVO">
+        SELECT
+            a.id AS agencyId,
+            a.name AS agencyName,
+            u.userId AS userId,
+            u.userName AS userName
+        FROM
+            agency a
+
+                LEFT JOIN
+            user u ON u.agencyId = a.id
+        WHERE
+            a.name LIKE CONCAT('%', #{name}, '%')
+    </select>
+</mapper>

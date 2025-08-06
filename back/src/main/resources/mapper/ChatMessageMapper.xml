@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.neu.tourism.mapper.ChatMessageMapper">
+
+
+    <select id="getMessageListByTwoId" resultType="com.neu.tourism.entity.ChatMessage">
+        SELECT cm.*
+        FROM chat_message cm
+        WHERE (cm.clientId = #{id1} AND cm.targetId = #{id2})
+           OR (cm.clientId = #{id2} AND cm.targetId = #{id1})
+        ORDER BY id ASC;
+    </select>
+</mapper>

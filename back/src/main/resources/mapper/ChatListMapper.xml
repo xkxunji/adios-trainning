@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.neu.tourism.mapper.ChatListMapper">
+
+    <resultMap id="ChatListVOResultMap" type="com.neu.tourism.vo.ChatListVO">
+        <id column="id" property="id" />
+        <result column="agencyId" property="agencyId" />
+        <result column="agencyClientId" property="agencyClientId" />
+        <result column="userId" property="userId" />
+        <result column="userClientId" property="userClientId" />
+        <result column="userName" property="userName" />
+        <result column="agencyName" property="agencyName" />
+    </resultMap>
+    <!-- 以用户身份进来查找商户信息 -->
+    <select id="getChatListByUserId" resultMap="ChatListVOResultMap">
+        SELECT
+            c.id,
+            c.agencyId,
+            c.agencyClientId,
+            c.userId,
+            c.userClientId,
+            u.userName AS userName,
+            a.name AS agencyName
+        FROM
+            chat_list c
+                LEFT JOIN
+            agency a ON c.agencyId = a.id
+                LEFT JOIN
+            user u ON c.userId = u.userId
+        WHERE
+            c.userId = #{id}
+    </select>
+    <select id="getChatListByAgencyClientId" resultType="com.neu.tourism.vo.ChatListVO">
+        SELECT
+            c.id,
+            c.agencyId,
+            c.agencyClientId,
+            c.userId,
+            c.userClientId,
+            u.userName AS userName,
+            a.name AS agencyName
+        FROM
+            chat_list c
+                LEFT JOIN
+            agency a ON c.agencyId = a.id
+                LEFT JOIN
+            user u ON c.userId = u.userId
+        WHERE
+            c.agencyClientId = #{id}
+    </select>
+    <select id="findAgencyClientId" resultType="java.lang.Long">
+        SELECT
+            u.userId
+        FROM
+            agency a,
+            user u
+        WHERE
+            a.id = u.agencyId
+          and
+            a.id=#{agencyId}
+    </select>
+
+</mapper>

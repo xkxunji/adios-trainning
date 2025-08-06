@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.neu.tourism.mapper.PersonPlanMapper">
+    <!-- ResultMap 定义 -->
+    <resultMap id="baseResultMap" type="PersonPlanVO">
+        <!-- PersonPlanVO 基本字段 -->
+        <id property="personPlanId" column="personPlanId" javaType="Long"/>
+        <result property="name" column="name" javaType="String"/>
+        <result property="description" column="description" javaType="String"/>
+        <result property="userId" column="userId" javaType="Long"/>
+
+        <!-- 嵌套集合：personPlanStationVOList -->
+        <collection property="personPlanStationVOList" ofType="PersonPlanStationVO" columnPrefix="t_">
+            <result property="daySequence" column="daySequence" javaType="Long"/>
+
+            <!-- 嵌套集合：scenicVOList -->
+            <collection property="scenicVOList" ofType="ScenicVO" columnPrefix="c_">
+                <id property="id" column="id" />
+                <result property="name" column="name" />
+                <result property="address" column="address" />
+                <result property="imgUrl1" column="imgUrl1" />
+                <result property="imgUrl2" column="imgUrl2" />
+                <result property="imgUrl3" column="imgUrl3" />
+                <result property="imgUrl4" column="imgUrl4" />
+                <result property="phone" column="phone" />
+                <result property="start" column="start" />
+                <result property="end" column="end" />
+                <result property="description" column="description" />
+                <result property="website" column="website"/>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <!-- 查询：根据 userId 获取 PersonPlan -->
+    <select id="getPersonPlanByPlanId" resultMap="baseResultMap" parameterType="long">
+        SELECT
+            p.personPlanId,
+            p.name,
+            p.description,
+            p.userId,
+            s.daySequence AS t_daySequence,
+            c.id AS t_c_id,
+            c.name AS t_c_name,
+            c.address AS t_c_address,
+            c.imgUrl1 AS t_c_imgUrl1,
+            c.imgUrl2 AS t_c_imgUrl2,
+            c.imgUrl3 AS t_c_imgUrl3,
+            c.imgUrl4 AS t_c_imgUrl4,
+            c.phone AS t_c_phone,
+            c.start AS t_c_start,
+            c.end AS t_c_end,
+            c.description AS t_c_description,
+            c.website AS t_c_website
+        FROM
+            person_plan p
+                LEFT JOIN plan_station s ON p.personPlanId = s.planId
+                LEFT JOIN scenic c ON s.scenicId = c.id
+        WHERE
+            p.personPlanId = #{planId}
+        ORDER BY
+            s.daySequence ASC
+    </select>
+</mapper>

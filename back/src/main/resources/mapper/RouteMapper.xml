@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.neu.tourism.mapper.RouteMapper">
+
+
+    <resultMap id="baseResultMap" type="routeVO">
+        <id property="id" column="id"/>
+        <result property="routeName" column="routeName"/>
+        <result property="price" column="price"/>
+        <result property="tag1" column="tag1"/>
+        <result property="tag2" column="tag2"/>
+        <result property="tag3" column="tag3"/>
+        <result property="startTime" column="startTime"/>
+        <result property="endTime" column="endTime"/>
+        <result property="imageUrl" column="imageUrl"/>
+        <result property="descriptions" column="descriptions"/>
+        <result property="agencyId" column="agencyId"/>
+        <result property="agencyName" column="agencyName"/>
+
+        <collection property="stationVOList" ofType="routeStationVO" columnPrefix="t_">
+            <result property="routeSequence" column="routeSequence"/>
+
+            <collection property="scenicVOList" ofType="scenicVO" columnPrefix="c_">
+                <id property="id" column="id"/>
+                <result property="name" column="name"/>
+                <result property="address" column="address"/>
+                <result property="imgUrl1" column="imgUrl1"/>
+                <result property="imgUrl2" column="imgUrl2"/>
+                <result property="imgUrl3" column="imgUrl3"/>
+                <result property="imgUrl4" column="imgUrl4"/>
+                <result property="phone" column="phone"/>
+                <result property="start" column="start"/>
+                <result property="end" column="end"/>
+                <result property="description" column="description"/>
+                <result property="website" column="website"/>
+            </collection>
+        </collection>
+    </resultMap>
+
+    <select id="search" resultType="com.neu.tourism.entity.Route">
+        Select * from route where routeName like CONCAT('%', #{searchContent}, '%') or
+        tag1 like CONCAT('%', #{searchContent}, '%') or
+        tag2 like CONCAT('%', #{searchContent}, '%') or
+        tag3 like CONCAT('%', #{searchContent}, '%')
+
+    </select>
+
+<!--    <select id="findById" resultMap="baseResultMap" parameterType="long">-->
+
+<!--        SELECT-->
+<!--            r.*,-->
+<!--            a.name as agencyName,-->
+<!--            s.routeSequence as t_routeSequence,-->
+<!--            c.id as t_c_id,-->
+<!--            c.name as t_c_name,-->
+<!--            c.address as t_c_address,-->
+<!--            c.imgUrl1 as t_c_imgUrl1,-->
+<!--            c.imgUrl2 as t_c_imgUrl2,-->
+<!--            c.imgUrl3 as t_c_imgUrl3,-->
+<!--            c.imgUrl4 as t_c_imgUrl4,-->
+<!--            c.phone as t_c_phone,-->
+<!--            c.start as t_c_start,-->
+<!--            c.end as t_c_end,-->
+<!--            c.description as t_c_description,-->
+<!--            c.website as t_c_website-->
+<!--        FROM-->
+<!--            route r,-->
+<!--            route_station s,-->
+<!--            scenic c,-->
+<!--            agency a-->
+<!--        WHERE-->
+<!--            r.id = s.routeId-->
+<!--          AND s.scenicId = c.id-->
+<!--          AND a.id = r.agencyId-->
+<!--          AND r.id = #{id}-->
+<!--        ORDER BY-->
+<!--            s.routeSequence ASC-->
+<!--        </select>-->
+    <select id="selectAll" resultType="com.neu.tourism.entity.Route">
+        SELECT * FROM route
+    </select>
+    <select id="findById" resultMap="baseResultMap" parameterType="long" >
+        SELECT
+            r.*,
+            a.name as agencyName,
+            s.routeSequence as t_routeSequence,
+            c.id as t_c_id,
+            c.name as t_c_name,
+            c.address as t_c_address,
+            c.imgUrl1 as t_c_imgUrl1,
+            c.imgUrl2 as t_c_imgUrl2,
+            c.imgUrl3 as t_c_imgUrl3,
+            c.imgUrl4 as t_c_imgUrl4,
+            c.phone as t_c_phone,
+            c.start as t_c_start,
+            c.end as t_c_end,
+            c.description as t_c_description,
+            c.website as t_c_website
+        FROM
+            route r
+                LEFT JOIN agency a ON a.id = r.agencyId
+                LEFT JOIN route_station s ON r.id = s.routeId
+                LEFT JOIN scenic c ON s.scenicId = c.id
+        WHERE
+            r.id = #{id}
+        ORDER BY
+            s.routeSequence ASC
+    </select>
+
+</mapper>

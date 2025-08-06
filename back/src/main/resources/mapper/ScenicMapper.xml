@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.neu.tourism.mapper.ScenicMapper">
+<!--    <select id="scenicId" parameterType="scenic" >-->
+<!--        SELECT * FROM scenic WHERE id = #{scenicId}-->
+<!--    </select>-->
+<!--    <select id="search" resultType="com.neu.tourism.entity.Scenic">-->
+<!--        select *-->
+<!--        from tourist-->
+<!--        <where>-->
+<!--            <if test="name!=null||name!=''">-->
+<!--                and name like concat('%', #{name}, '%')-->
+<!--            </if>-->
+<!--            <if test="address!=null||address!='">-->
+<!--                and address like concat('%', #{address}, '%')-->
+<!--            </if>-->
+<!--        </where>-->
+<!--    </select>-->
+
+
+        <select id="search" parameterType="String" resultType="com.neu.tourism.entity.Scenic">
+        SELECT * FROM scenic WHERE name LIKE CONCAT('%', #{searchContent}, '%') or
+        address LIKE CONCAT('%', #{searchContent}, '%')
+    </select>
+
+</mapper>

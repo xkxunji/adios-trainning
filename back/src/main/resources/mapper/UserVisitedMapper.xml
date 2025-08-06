@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neu.tourism.mapper.UserVisitedMapper">
+
+    <select id="getUserVisitedRoutes" resultType="com.neu.tourism.entity.Route">
+        SELECT
+            r.*
+        FROM
+            route r
+        JOIN
+            user_visited_routes uv ON r.id = uv.routeId
+        WHERE
+            uv.userId = #{userId};
+    </select>
+</mapper>
